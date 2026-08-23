@@ -39,6 +39,42 @@ Core idea:
 
 ## Version Log
 
+### 2026-08-23 - `feat: add synthetic training smoke test`
+
+Purpose:
+
+- Allow training-path validation even when the MARS dataset is unavailable.
+
+Changes:
+
+- Added `quality_aware_reid/smoke_train_step.py`.
+- The smoke test runs a single synthetic forward/backward/optimizer step.
+- It covers:
+  - mean pooling baseline
+  - semantic attention baseline
+  - quality-aware model
+  - quality regularization
+  - synthetic degradation
+  - quality ranking loss
+- Fixed `find_mars_root.py` to skip directories that raise `OSError` during
+  marker checks.
+- Updated README and experiment guide.
+
+Validation:
+
+- All Python files under `quality_aware_reid/` compiled successfully.
+- `python quality_aware_reid/smoke_train_step.py --help` showed the expected arguments.
+- `find_mars_root.py` searched `E:\` to depth 5 without crashing and reported zero MARS candidates.
+- `smoke_train_step.py` ran a CPU quality-aware synthetic step with batch size 2,
+  seq_len 2, 64x32 inputs, 4 classes, and quality ranking enabled.
+- Smoke output confirmed quality/attention shapes, attention row sums of 1.0,
+  nonzero ranking loss, and successful backward/optimizer step.
+
+Status:
+
+- Local commit pending.
+- GitHub push pending.
+
 ### 2026-08-23 - `feat: add explicit pretrained weight controls`
 
 Purpose:

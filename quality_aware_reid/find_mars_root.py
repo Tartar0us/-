@@ -17,7 +17,10 @@ MARS_MARKERS = ["bbox_train", "bbox_test", "info"]
 
 
 def is_candidate(path: Path):
-    return all((path / marker).exists() for marker in MARS_MARKERS)
+    try:
+        return all((path / marker).exists() for marker in MARS_MARKERS)
+    except OSError:
+        return False
 
 
 def candidate_report(path: Path):

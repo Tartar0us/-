@@ -30,6 +30,19 @@ python quality_aware_reid\find_mars_root.py `
   --output-json quality_aware_reid\models\mars_root_candidates.json
 ```
 
+When no dataset is available, run a synthetic smoke test to validate model and
+loss wiring:
+
+```powershell
+python quality_aware_reid\smoke_train_step.py `
+  --model-type quality_aware `
+  --device cpu `
+  --batch-size 2 `
+  --seq-len 2 `
+  --height 64 `
+  --width 32
+```
+
 If a checkpoint already exists, verify that it loads with the intended model:
 
 ```powershell
