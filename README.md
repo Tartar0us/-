@@ -92,6 +92,10 @@ python quality_aware_reid/train.py ^
 该分支会生成退化视频，并约束 clean 视频的平均质量分数高于 degraded 视频；
 默认 `--quality-rank-weight 0.0`，因此旧训练行为保持不变。
 
+训练默认使用 ImageNet 预训练 ResNet50。若需要离线调试或从零训练，可加
+`--no-pretrained`。评估、预检查和复杂度报告脚本也支持该参数，避免无意
+触发权重下载。
+
 训练 mean pooling 或 semantic attention baseline：
 
 ```bash

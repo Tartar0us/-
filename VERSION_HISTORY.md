@@ -39,6 +39,42 @@ Core idea:
 
 ## Version Log
 
+### 2026-08-23 - `feat: add explicit pretrained weight controls`
+
+Purpose:
+
+- Prevent utility scripts from accidentally downloading ImageNet ResNet50
+  weights during offline checks, while preserving pretrained training defaults.
+
+Changes:
+
+- Added `pretrained` constructor options to:
+  - `QualityAwareVideoReID`
+  - `SemanticAttentionVideoReID`
+  - `MeanPoolingVideoReID`
+- Added `--no-pretrained` to:
+  - `train.py`
+  - `train_baseline.py`
+  - `eval_mars_official.py`
+  - `eval_mars_degraded.py`
+  - `visualize_quality.py`
+  - `check_mars_setup.py`
+  - `model_complexity.py`
+- Updated README and experiment guide with offline/debug usage notes.
+
+Validation:
+
+- All Python files under `quality_aware_reid/` compiled successfully.
+- `python quality_aware_reid/train.py --help` showed `--no-pretrained`.
+- `python quality_aware_reid/eval_mars_official.py --help` showed `--no-pretrained`.
+- `model_complexity.py` ran on CPU with `--no-pretrained`, `batch-size=1`,
+  `seq-len=1`, `height=64`, `width=32`, `warmup=0`, and `repeats=1`.
+
+Status:
+
+- Local commit pending.
+- GitHub push pending.
+
 ### 2026-08-23 - `feat: add MARS experiment preflight checker`
 
 Purpose:

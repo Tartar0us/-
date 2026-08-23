@@ -52,6 +52,8 @@ def parse_args():
                         default="additive_log")
     parser.add_argument("--disable-quality-bias", action="store_true",
                         help="Use semantic attention while still training/exporting FQE scores.")
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="Train ResNet50 from random initialization instead of ImageNet weights.")
     parser.add_argument("--quality-rank-weight", type=float, default=0.0,
                         help="Weight for synthetic degradation quality ranking loss.")
     parser.add_argument("--degradation-mode",
@@ -120,6 +122,7 @@ def train(args=None):
         seq_len=args.seq_len,
         fusion_mode=args.fusion_mode,
         use_quality_bias=not args.disable_quality_bias,
+        pretrained=not args.no_pretrained,
     ).to(device)
     total = sum(p.numel() for p in model.parameters())
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)

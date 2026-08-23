@@ -148,10 +148,14 @@ Report parameter count and inference speed:
 ```powershell
 python quality_aware_reid\model_complexity.py `
   --model-type quality_aware `
+  --no-pretrained `
   --batch-size 8 `
   --seq-len 8 `
   --output-json quality_aware_reid\models\mars_quality_aware\complexity.json
 ```
+
+Use `--no-pretrained` for reporting/checking scripts when no checkpoint is
+being trained from scratch. This avoids accidental ImageNet weight downloads.
 
 ## 6. Explainability Export
 

@@ -129,14 +129,15 @@ class QualityAwareVideoReID(nn.Module):
         分类头 / 嵌入输出
     """
     def __init__(self, num_classes, seq_len=8, fusion_mode="additive_log",
-                 use_quality_bias=True):
+                 use_quality_bias=True, pretrained=True):
         super().__init__()
         self.seq_len = seq_len
         self.fusion_mode = fusion_mode
         self.use_quality_bias = use_quality_bias
 
         # Backbone
-        backbone = resnet50(weights=ResNet50_Weights.DEFAULT)
+        weights = ResNet50_Weights.DEFAULT if pretrained else None
+        backbone = resnet50(weights=weights)
         self.backbone = nn.Sequential(*list(backbone.children())[:-2])
 
         # 冻结 Layer1-3

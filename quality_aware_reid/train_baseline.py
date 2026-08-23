@@ -41,6 +41,8 @@ def parse_args():
     parser.add_argument("--weight-decay", type=float, default=5e-4)
     parser.add_argument("--triplet-weight", type=float, default=0.5)
     parser.add_argument("--grad-clip", type=float, default=5.0)
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="Train ResNet50 from random initialization instead of ImageNet weights.")
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -60,11 +62,11 @@ def save_json(path, payload):
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
 
-def build_baseline(model_type, num_classes):
+def build_baseline(model_type, num_classes, pretrained=True):
     if model_type == "mean_pooling":
-        return MeanPoolingVideoReID(num_classes=num_classes)
+        return MeanPoolingVideoReID(num_classes=num_classes, pretrained=pretrained)
     if model_type == "semantic_attention":
-        return SemanticAttentionVideoReID(num_classes=num_classes)
+        return SemanticAttentionVideoReID(num_classes=num_classes, pretrained=pretrained)
     raise ValueError(f"Unknown baseline model type: {model_type}")
 
 
@@ -85,7 +87,11 @@ def main():
         drop_last=True,
     )
 
-    model = build_baseline(args.model_type, args.num_classes).to(device)
+    model = build_baseline(
+        args.model_type,
+        args.num_classes,
+        pretrained=not args.no_pretrained,
+    ).to(device)
     ce_crit = LabelSmoothingCrossEntropy(smoothing=0.1)
     tri_crit = TripletLoss(margin=0.3)
 

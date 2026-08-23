@@ -150,18 +150,20 @@ def load_checkpoint(model: torch.nn.Module, checkpoint_path: Path, device: torch
 
 
 def build_model(model_type: str, num_classes: int, seq_len: int,
-                fusion_mode: str = "additive_log", use_quality_bias: bool = True):
+                fusion_mode: str = "additive_log", use_quality_bias: bool = True,
+                pretrained: bool = True):
     if model_type == "quality_aware":
         return QualityAwareVideoReID(
             num_classes=num_classes,
             seq_len=seq_len,
             fusion_mode=fusion_mode,
             use_quality_bias=use_quality_bias,
+            pretrained=pretrained,
         )
     if model_type == "semantic_attention":
-        return SemanticAttentionVideoReID(num_classes=num_classes)
+        return SemanticAttentionVideoReID(num_classes=num_classes, pretrained=pretrained)
     if model_type == "mean_pooling":
-        return MeanPoolingVideoReID(num_classes=num_classes)
+        return MeanPoolingVideoReID(num_classes=num_classes, pretrained=pretrained)
     raise ValueError(f"Unknown model type: {model_type}")
 
 
@@ -252,6 +254,8 @@ def parse_args():
                         help="Quality-aware fusion mode; only used for model-type quality_aware.")
     parser.add_argument("--disable-quality-bias", action="store_true",
                         help="Disable quality bias for quality_aware ablation.")
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="Instantiate ResNet50 without ImageNet weights before loading checkpoint.")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -292,6 +296,7 @@ def main():
         args.seq_len,
         args.fusion_mode,
         not args.disable_quality_bias,
+        not args.no_pretrained,
     ).to(device)
     load_checkpoint(model, args.checkpoint, device)
 

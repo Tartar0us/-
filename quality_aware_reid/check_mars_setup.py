@@ -92,7 +92,8 @@ def metadata_report(data_root: Path):
 
 
 def checkpoint_report(checkpoint: Path | None, model_type: str, num_classes: int,
-                      seq_len: int, fusion_mode: str, use_quality_bias: bool):
+                      seq_len: int, fusion_mode: str, use_quality_bias: bool,
+                      pretrained: bool):
     if checkpoint is None:
         return {"checked": False, "ok": False, "error": "No checkpoint provided."}
 
@@ -114,6 +115,7 @@ def checkpoint_report(checkpoint: Path | None, model_type: str, num_classes: int
             seq_len,
             fusion_mode,
             use_quality_bias,
+            pretrained,
         )
         load_checkpoint(model, checkpoint, torch.device("cpu"))
         report["ok"] = True
@@ -142,6 +144,8 @@ def parse_args():
     parser.add_argument("--fusion-mode", choices=["additive_log", "multiplicative"],
                         default="additive_log")
     parser.add_argument("--disable-quality-bias", action="store_true")
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="Instantiate ResNet50 without ImageNet weights before loading checkpoint.")
     parser.add_argument("--output-json", type=Path)
     return parser.parse_args()
 
@@ -162,6 +166,7 @@ def main():
         args.seq_len,
         args.fusion_mode,
         not args.disable_quality_bias,
+        not args.no_pretrained,
     )
 
     missing = [item for item, row in layout.items() if not row["exists"]]

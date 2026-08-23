@@ -14,9 +14,10 @@ class SemanticAttentionVideoReID(nn.Module):
     Frames are encoded by ResNet50, aggregated by semantic temporal attention,
     then projected to a 512-d embedding for classification/retrieval.
     """
-    def __init__(self, num_classes):
+    def __init__(self, num_classes, pretrained=True):
         super().__init__()
-        backbone = resnet50(weights=ResNet50_Weights.DEFAULT)
+        weights = ResNet50_Weights.DEFAULT if pretrained else None
+        backbone = resnet50(weights=weights)
         self.backbone = nn.Sequential(*list(backbone.children())[:-2])
 
         for name, module in self.backbone.named_children():
@@ -60,9 +61,10 @@ class MeanPoolingVideoReID(nn.Module):
     This is the simplest temporal aggregation ablation: all sampled frames
     contribute equally after ResNet50 frame encoding.
     """
-    def __init__(self, num_classes):
+    def __init__(self, num_classes, pretrained=True):
         super().__init__()
-        backbone = resnet50(weights=ResNet50_Weights.DEFAULT)
+        weights = ResNet50_Weights.DEFAULT if pretrained else None
+        backbone = resnet50(weights=weights)
         self.backbone = nn.Sequential(*list(backbone.children())[:-2])
 
         for name, module in self.backbone.named_children():

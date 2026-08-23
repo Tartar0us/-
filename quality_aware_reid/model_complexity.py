@@ -62,6 +62,8 @@ def parse_args():
     parser.add_argument("--fusion-mode", choices=["additive_log", "multiplicative"],
                         default="additive_log")
     parser.add_argument("--disable-quality-bias", action="store_true")
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="Instantiate ResNet50 without ImageNet weights.")
     parser.add_argument("--warmup", type=int, default=10)
     parser.add_argument("--repeats", type=int, default=50)
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
@@ -78,6 +80,7 @@ def main():
         args.seq_len,
         args.fusion_mode,
         not args.disable_quality_bias,
+        not args.no_pretrained,
     ).to(device)
 
     total, trainable = count_parameters(model)

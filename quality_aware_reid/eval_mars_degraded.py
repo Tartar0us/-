@@ -103,6 +103,8 @@ def parse_args():
                         help="Quality-aware fusion mode; only used for model-type quality_aware.")
     parser.add_argument("--disable-quality-bias", action="store_true",
                         help="Disable quality bias for quality_aware ablation.")
+    parser.add_argument("--no-pretrained", action="store_true",
+                        help="Instantiate ResNet50 without ImageNet weights before loading checkpoint.")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--num-workers", type=int, default=0)
     parser.add_argument("--seed", type=int, default=42)
@@ -143,6 +145,7 @@ def main():
         args.seq_len,
         args.fusion_mode,
         not args.disable_quality_bias,
+        not args.no_pretrained,
     ).to(device)
     load_checkpoint(model, args.checkpoint, device)
 
