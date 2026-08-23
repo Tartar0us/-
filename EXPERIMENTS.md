@@ -13,6 +13,23 @@ $MARS_ROOT = "G:\行人重识别\时序建模\Video-Person-ReID-master\data\mars
 $MARS_TRAIN = "$MARS_ROOT\bbox_train"
 ```
 
+Before training or evaluation, run the preflight checker:
+
+```powershell
+python quality_aware_reid\check_mars_setup.py `
+  --data-root $MARS_ROOT `
+  --output-json quality_aware_reid\models\mars_preflight.json
+```
+
+If a checkpoint already exists, verify that it loads with the intended model:
+
+```powershell
+python quality_aware_reid\check_mars_setup.py `
+  --data-root $MARS_ROOT `
+  --checkpoint quality_aware_reid\models\mars_quality_aware\best_model.pth `
+  --model-type quality_aware
+```
+
 Mean pooling baseline:
 
 ```powershell

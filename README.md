@@ -17,6 +17,7 @@ person_reid_project/
     ├── losses.py
     ├── train.py
     ├── train_baseline.py
+    ├── check_mars_setup.py
     ├── eval_mars_official.py
     ├── eval_mars_degraded.py
     ├── visualize_quality.py

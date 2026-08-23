@@ -39,6 +39,38 @@ Core idea:
 
 ## Version Log
 
+### 2026-08-23 - `feat: add MARS experiment preflight checker`
+
+Purpose:
+
+- Make the next experiment stage safer by checking MARS data readiness before
+  running long training or evaluation jobs.
+
+Changes:
+
+- Added `quality_aware_reid/check_mars_setup.py`.
+- The preflight checker verifies:
+  - required MARS layout
+  - `bbox_train` and `bbox_test` image counts
+  - official metadata readability
+  - test tracklet/query/PID/camera statistics
+  - optional checkpoint compatibility with selected model type
+- Updated `EXPERIMENTS.md` with preflight commands.
+- Updated README file listing.
+- Fixed the previously stale pending status in this ledger for the experiment reporting workflow entry.
+
+Validation:
+
+- All Python files under `quality_aware_reid/` compiled successfully.
+- `python quality_aware_reid/check_mars_setup.py --help` showed the expected arguments.
+- Running the checker against the old `G:\...mars` path correctly reported missing
+  MARS layout and exited with `NOT READY`.
+
+Status:
+
+- Local commit pending.
+- GitHub push pending.
+
 ### 2026-07-30 - `feat/docs: add paper experiment reporting workflow`
 
 Purpose:
@@ -76,8 +108,8 @@ Validation:
 
 Status:
 
-- Local commit pending.
-- GitHub push pending.
+- Local commit created.
+- Pushed to GitHub `origin/main`.
 
 ### 2026-07-30 - `feat: add quality fusion ablations`
 
