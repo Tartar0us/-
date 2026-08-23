@@ -21,6 +21,15 @@ python quality_aware_reid\check_mars_setup.py `
   --output-json quality_aware_reid\models\mars_preflight.json
 ```
 
+If the old dataset path is missing, search for candidate MARS roots:
+
+```powershell
+python quality_aware_reid\find_mars_root.py `
+  --search-root "C:\Users\HUASHUO" `
+  --max-depth 6 `
+  --output-json quality_aware_reid\models\mars_root_candidates.json
+```
+
 If a checkpoint already exists, verify that it loads with the intended model:
 
 ```powershell

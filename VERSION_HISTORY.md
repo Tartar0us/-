@@ -68,6 +68,35 @@ Validation:
 
 Status:
 
+- Local commit created.
+- Pushed to GitHub `origin/main`.
+
+### 2026-08-23 - `feat: add local MARS root finder`
+
+Purpose:
+
+- Help locate the MARS dataset after the project folder was moved and the old
+  `G:\...mars` path no longer existed.
+
+Changes:
+
+- Added `quality_aware_reid/find_mars_root.py`.
+- The finder searches user-provided roots, or default local drive roots, for
+  directories containing `bbox_train`, `bbox_test`, and `info`.
+- Candidate reports include train/test PID folder counts, image counts, metadata
+  readiness, test tracklet count, and query count.
+- Updated `EXPERIMENTS.md` with a dataset-root discovery command.
+- Updated README file listing.
+
+Validation:
+
+- All Python files under `quality_aware_reid/` compiled successfully.
+- `python quality_aware_reid/find_mars_root.py --help` showed the expected arguments.
+- Searching `C:\Users\HUASHUO\Desktop` with depth 4 completed successfully and
+  reported zero MARS candidates.
+
+Status:
+
 - Local commit pending.
 - GitHub push pending.
 
